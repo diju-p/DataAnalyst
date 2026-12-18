@@ -1,0 +1,21 @@
+product_id,product_name,category,unit_price
+P001,Electronics Item 1,Electronics,4335
+P002,Electronics Item 2,Electronics,4614
+P003,Electronics Item 3,Electronics,4553
+P004,Electronics Item 4,Electronics,4029
+P005,Electronics Item 5,Electronics,5838
+P006,Apparel Item 1,Apparel,1553
+P007,Apparel Item 2,Apparel,1986
+P008,Apparel Item 3,Apparel,1561
+P009,Apparel Item 4,Apparel,1674
+P010,Apparel Item 5,Apparel,2481
+P011,Home Item 1,Home,1966
+P012,Home Item 2,Home,3081
+P013,Home Item 3,Home,2567
+P014,Home Item 4,Home,3185
+P015,Home Item 5,Home,3389
+P016,Grocery Item 1,Grocery,829
+P017,Grocery Item 2,Grocery,1172
+P018,Grocery Item 3,Grocery,1179
+P019,Grocery Item 4,Grocery,951
+P020,Grocery Item 5,Grocery,622

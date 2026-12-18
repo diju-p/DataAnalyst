@@ -1,0 +1,22 @@
+-- Model: orders (fact), products, returns, Calendar
+-- Relationships: products[product_id] 1->* orders[product_id]; orders[order_id] 1->* returns[order_id]; Calendar[Date] 1->* orders[order_date]
+
+Calendar = CALENDAR(DATE(2024,9,1), DATE(2025,2,28))
+Month = FORMAT('Calendar'[Date], "MMM YY")          -- calculated column on Calendar
+MonthSort = VALUE(FORMAT('Calendar'[Date], "YYYYMM")) -- sort Month by this column
+
+Total Sales      = SUM(orders[sales_amount])
+Total Orders     = DISTINCTCOUNT(orders[order_id])
+Units Sold       = SUM(orders[quantity])
+Avg Order Value  = DIVIDE([Total Sales], [Total Orders])
+Total Returns    = SUM(returns[return_amount])
+Returned Orders  = DISTINCTCOUNT(returns[order_id])
+Return Rate %    = DIVIDE([Returned Orders], [Total Orders])
+Net Sales        = [Total Sales] - [Total Returns]
+Sales LM         = CALCULATE([Total Sales], DATEADD('Calendar'[Date], -1, MONTH))
+MoM Growth %     = DIVIDE([Total Sales] - [Sales LM], [Sales LM])
+Region Share %   = DIVIDE([Total Sales], CALCULATE([Total Sales], ALL(orders[region])))
+
+Oct Sales  = CALCULATE([Total Sales], 'Calendar'[Date] >= DATE(2024,10,1), 'Calendar'[Date] <= DATE(2024,10,31))
+Nov Sales  = CALCULATE([Total Sales], 'Calendar'[Date] >= DATE(2024,11,1), 'Calendar'[Date] <= DATE(2024,11,30))
+Change %   = DIVIDE([Nov Sales] - [Oct Sales], [Oct Sales])
